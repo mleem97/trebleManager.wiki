@@ -1,0 +1,130 @@
+# Troubleshooting
+
+## English
+
+### FASTBOOT&RESCUE MODE screen (your photo)
+
+```
+FASTBOOT&RESCUE MODE
+Please Connect Usb Cable to Your Computer and Open Hisuite
+Android reboot reason: bootloader ...
+PHONE Unlocked
+FRP Unlock
+```
+
+- **PHONE Unlocked** = bootloader fully unlocked (USER + BL lock). Perfect.
+- **FRP Unlock** = factory-reset protection unlocked. Perfect.
+- This screen **is** fastboot mode. It stays until you run `fastboot reboot`
+  or `fastboot flash ...` + reboot. Nothing is broken.
+
+If the PC does **not** see the phone here:
+
+1. On the PC run `fastboot devices`. A serial must appear.
+2. If empty (Windows): open Device Manager → look for `Android` / `Fastboot`
+   with a yellow warning → install HiSuite drivers (or the Google USB driver),
+   use another USB port (USB 2.0 preferred), another cable, close HiSuite
+   afterwards (it can block fastboot).
+3. Linux: check udev rules for Huawei `12d1` or run once with `sudo` to test;
+   `lsusb` should show a Huawei device.
+4. `adb` will **not** see the phone on this screen — that is normal
+   (ADB = Android running, fastboot = this screen; never both).
+
+### `fastboot flash recovery_ramdisk` fails — collect this first
+
+Do **not** retry blindly. The tool logs the exact device answer. Collect:
+
+1. The exact command + full output from `logs/toolkit-<stamp>.log`
+   (lines starting with `>> fastboot flash recovery_ramdisk`).
+2. Output of `fastboot getvar partition-size:recovery_ramdisk` and
+   `fastboot getvar partition-type:recovery_ramdisk`.
+3. Output of `fastboot devices` and your fastboot version
+   (`fastboot --version`; Minimal ADB bundles are often ancient — prefer
+   Google platform-tools or run `Setup-TrebleToolkit.bat`).
+4. Typical causes in order:
+   - **Drivers / no device** (`< waiting for any device >` forever) → see above.
+   - **Wrong file**: not the Magisk-patched image, or a `boot.img`
+     (P10 needs the patched `RECOVERY_RAMDISK`, never `boot`/`recovery`).
+   - **Unverified profile / failed safety gate** → the tool correctly says
+     `DO NOT FLASH`; fix the FAIL lines first (usually missing backup or
+     firmware baseline).
+   - **USB/power**: hub, USB 3.0 quirks, cable — try direct USB 2.0 port.
+   - **HiSuite open** on Windows can grab the device; close it, retry.
+5. Share the log lines (redact serials) in a Discussion — then we see whether
+   the device refused (`FAILED (remote: ...)`) and why.
+
+### `FAILED (remote: Command not allowed)` on getvar
+
+Normal Huawei behavior, **not** proof of a locked bootloader. The tool
+continues with `/dev/block/by-name` + `ro.boot.*` instead.
+
+### Bootloop after flashing
+
+Stay in fastboot → tool menu **Restore / Unroot** (or CLI `restore`): writes the
+hash-verified original `recovery_ramdisk` back → `fastboot reboot`. One
+partition only — the GSI is untouched.
+
+### Touchscreen edges dead after booting GSI
+
+Needs root first, then as root: `adb shell su -c "stop aptouch"`
+(persistent via boot script or the GSI_Generic_Fix Magisk module).
+
+---
+
+## Deutsch
+
+### FASTBOOT&RESCUE MODE (dein Foto)
+
+- **PHONE Unlocked** = Bootloader voll entsperrt. Perfekt.
+- **FRP Unlock** = Werksreset-Schutz entsperrt. Perfekt.
+- Dieser Bildschirm **ist** der Fastboot-Modus. Er bleibt, bis du
+  `fastboot reboot` oder `fastboot flash ...` + Reboot ausführst.
+
+Wenn der PC das Handy hier **nicht** sieht:
+
+1. `fastboot devices` — eine Seriennummer muss erscheinen.
+2. Wenn leer (Windows): Geräte-Manager → `Android`/`Fastboot` mit gelbem
+   Ausrufezeichen → HiSuite-Treiber (oder Google-USB-Treiber) installieren,
+   anderen USB-Port (lieber USB 2.0), anderes Kabel; HiSuite danach schließen
+   (kann Fastboot blockieren).
+3. Linux: udev-Regeln für Huawei `12d1` oder einmal mit `sudo` testen;
+   `lsusb` muss ein Huawei-Gerät zeigen.
+4. `adb` sieht das Handy auf diesem Bildschirm **nicht** — normal
+   (ADB = Android läuft, Fastboot = dieser Bildschirm; nie beides).
+
+### `fastboot flash recovery_ramdisk` schlägt fehl — erst das sammeln
+
+Nicht blind wiederholen. Das Tool loggt die exakte Geräte-Antwort. Sammle:
+
+1. Exakten Befehl + komplette Ausgabe aus `logs/toolkit-<stamp>.log`
+   (Zeilen ab `>> fastboot flash recovery_ramdisk`).
+2. Ausgabe von `fastboot getvar partition-size:recovery_ramdisk` und
+   `fastboot getvar partition-type:recovery_ramdisk`.
+3. Ausgabe von `fastboot devices` und deine Fastboot-Version
+   (`fastboot --version`; Minimal-ADB-Bundles sind oft uralt — lieber Google
+   platform-tools oder `Setup-TrebleToolkit.bat`).
+4. Typische Ursachen der Reihe nach:
+   - **Treiber / kein Gerät** (`< waiting for any device >` endlos) → siehe oben.
+   - **Falsche Datei**: nicht das Magisk-gepatchte Image, oder ein `boot.img`
+     (P10 braucht gepatchte `RECOVERY_RAMDISK`, nie `boot`/`recovery`).
+   - **Unverifiziertes Profil / Safety-Gate** → `DO NOT FLASH` ist korrekt;
+     erst die FAIL-Zeilen beheben (meist Backup oder Firmware-Baseline).
+   - **USB/Strom**: Hub, USB-3.0-Eigenheiten, Kabel — direkter USB-2.0-Port.
+   - **HiSuite offen** unter Windows kann das Gerät belegen; schließen, erneut.
+5. Log-Zeilen (Seriennummern schwärzen) in einer Discussion teilen — dann sieht
+   man, ob das Gerät mit `FAILED (remote: ...)` abgelehnt hat und warum.
+
+### `FAILED (remote: Command not allowed)` bei getvar
+
+Normales Huawei-Verhalten, **kein** Lock-Beweis. Das Tool arbeitet mit
+`/dev/block/by-name` + `ro.boot.*` weiter.
+
+### Bootloop nach Flash
+
+In Fastboot bleiben → Menü **Restore / Unroot** (oder CLI `restore`):
+Original-`recovery_ramdisk` (hash-geprüft) zurück → `fastboot reboot`.
+Nur eine Partition — das GSI bleibt unangetastet.
+
+### Touchscreen-Ränder tot nach GSI-Boot
+
+Braucht erst Root, dann als Root: `adb shell su -c "stop aptouch"`
+(persistent per Boot-Skript oder GSI_Generic_Fix-Magisk-Modul).
