@@ -90,6 +90,27 @@ partition only — the GSI is untouched.
 Needs root first, then as root: `adb shell su -c "stop aptouch"`
 (persistent via boot script or the GSI_Generic_Fix Magisk module).
 
+### No sound after Magisk modules (e.g. Viper4Android)
+
+Audio mods patch the audio chain and can leave a GSI **completely silent** —
+even after uninstalling the app, because the Magisk module stays active.
+Recovery without reflashing:
+
+1. Boot rooted (Vol-Up + Power), grant Magisk, then remove **all** modules
+   at once (reinstall working ones later, one by one):
+   `adb shell su -c "magisk --remove-modules"` → reboot.
+2. Still silent? Check the chain (needs root):
+   `adb shell su -c "dumpsys media.audio_flinger | grep -i -m5 output"`,
+   `adb shell su -c "ls /dev/snd/; ls -l /dev/nxp_smartpa_dev"`,
+   `adb shell su -c "dmesg 2>&1 | grep -i -m10 -E 'audio|sound|smartpa'"`,
+   `adb shell getprop | grep -i audio`.
+3. Prevention: back up `/data/adb/modules` before enabling audio mods
+   (`adb pull /data/adb/modules`), enable one at a time with reboot + sound
+   check between each, keep the tool ramdisk backup current.
+4. Bootloop after a module: hold Vol-Down during the Magisk boot to start
+   **once without modules**, remove the culprit, reboot normally.
+   Last resort: tool Restore (original ramdisk back).
+
 ---
 
 <a id="de"></a>
@@ -172,3 +193,24 @@ Nur eine Partition — das GSI bleibt unangetastet.
 
 Braucht erst Root, dann als Root: `adb shell su -c "stop aptouch"`
 (persistent per Boot-Skript oder GSI_Generic_Fix-Magisk-Modul).
+
+### Kein Ton nach Magisk-Modulen (z. B. Viper4Android)
+
+Audio-Mods patchen die Audio-Kette und können ein GSI **komplett stumm**
+zurücklassen — auch nach Deinstallation der App, weil das Magisk-Modul aktiv
+bleibt. Recovery ohne Neuflash:
+
+1. Gerootet booten (Vol-Up + Power), Magisk freigeben, dann **alle** Module
+   auf einmal entfernen (funktionierende später einzeln neu):
+   `adb shell su -c "magisk --remove-modules"` → Reboot.
+2. Immer noch stumm? Kette prüfen (braucht Root):
+   `adb shell su -c "dumpsys media.audio_flinger | grep -i -m5 output"`,
+   `adb shell su -c "ls /dev/snd/; ls -l /dev/nxp_smartpa_dev"`,
+   `adb shell su -c "dmesg 2>&1 | grep -i -m10 -E 'audio|sound|smartpa'"`,
+   `adb shell getprop | grep -i audio`.
+3. Vorbeugung: `/data/adb/modules` sichern vor Audio-Mods
+   (`adb pull /data/adb/modules`), Module einzeln mit Reboot + Toncheck
+   aktivieren, Tool-Ramdisk-Backup aktuell halten.
+4. Bootloop nach Modul: Beim Magisk-Boot Vol-Down halten für **einen
+   modulfreien Start**, Übeltäter entfernen, normal rebooten.
+   Letzter Ausweg: Tool-Restore (Original-Ramdisk zurück).
