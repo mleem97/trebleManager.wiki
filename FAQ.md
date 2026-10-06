@@ -1,5 +1,6 @@
 # FAQ (short — full version: [FAQ](../blob/main/FAQ.md))
 
+<a id="en"></a>
 ## English
 
 - **Stock or custom recovery for Magisk?** Always stock `RECOVERY_RAMDISK.img`
@@ -14,6 +15,7 @@
 - **Flash fails?** See [Troubleshooting](Troubleshooting) — collect exact log lines first.
 - **Preferred root?** Magisk recovery_ramdisk; alternatives: via-TWRP, phh-su, KernelSU (v0.9.2 only).
 
+<a id="de"></a>
 ## Deutsch
 
 - **Stock- oder Custom-Recovery für Magisk?** Immer Stock-`RECOVERY_RAMDISK.img`

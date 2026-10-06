@@ -1,5 +1,6 @@
 # TWRP-Guide
 
+<a id="en"></a>
 ## English
 
 TWRP and Magisk-recovery **share one slot** (`recovery_ramdisk`): flashing one
@@ -24,6 +25,7 @@ restore switches back.
 
 ---
 
+<a id="de"></a>
 ## Deutsch
 
 TWRP und Magisk-Recovery **teilen sich einen Slot** (`recovery_ramdisk`):

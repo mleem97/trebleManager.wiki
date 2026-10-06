@@ -1,32 +1,70 @@
 # trebleManager Wiki
 
-> Huawei P10 root + ROM guide. Every page is bilingual: **English first, Deutsch danach**.
-> Jedes Kapitel ist zweisprachig: **zuerst Englisch, dann Deutsch**.
+<a id="en"></a>
+> This wiki guides every user from 0 to 100 — no prior screenshots, logs, or
+> device state needed. Pick your goal below.
 
-## Start here / Hier starten
+## 🇬🇧 Choose your flow (start at zero)
 
-1. **[Root-Guide](Root-Guide)** — full Magisk root walkthrough / komplette Root-Anleitung
-2. **[ROM-Install](ROM-Install)** — install a GSI / custom ROM system image
-3. **[TWRP-Guide](TWRP-Guide)** — TWRP path (shares the slot with Magisk)
-4. **[Troubleshooting](Troubleshooting)** — rescue screen, flash failures, drivers, bootloop
-5. **[FAQ](FAQ)** — short answers + link to full [FAQ](../blob/main/FAQ.md)
+| # | Goal | Path |
+|---|---|---|
+| 1 | **Analyze + prepare device** (know what you have, change nothing) | [Root-Guide](Root-Guide#en) steps 0–2, or tool: `detect` → `analyze` |
+| 2 | **Rooting** (Magisk on current system) | [Root-Guide](Root-Guide#en) steps 0–9 |
+| 3 | **Rooting + custom ROM** (install GSI, then root) | [ROM-Install](ROM-Install#en), then [Root-Guide](Root-Guide#en) steps 2–9 |
+| 4 | **Root + custom ROM + recovery** (TWRP in the mix) | [ROM-Install](ROM-Install#en) → [TWRP-Guide](TWRP-Guide#en) → [Root-Guide](Root-Guide#en) (read the shared-slot warning first) |
+| 5 | **Recover original firmware** (unroot, keep system + data) | [Restore-Guide](Restore-Guide#en) flow A |
+| 6 | **Full reset + wipe to original** (whole phone back to stock) | [Restore-Guide](Restore-Guide#en) flow B |
 
-## Your device state (from your photo) / Dein Gerätestatus (von deinem Foto)
+Every destructive step in the tool needs a **typed double confirmation**
+(`FLASH` + `YES` / `RESTORE` + `YES`); wipes additionally ask on the phone.
+Nothing here runs silently — see [Troubleshooting](Troubleshooting#en) if a step fails.
 
-```
-FASTBOOT&RESCUE MODE
-PHONE Unlocked
-FRP Unlock
-```
+Before anything else the tool runs a **preflight**: missing tools block the
+menu with a fix path (never a silent failure later). Pick a **goal** and the
+planner shows the ordered steps with live checks first; progress persists and
+can be **resumed**; failures stop controlled (diagnostic → restore → abort).
+`status --json` exposes the full machine state. Unauthorized/offline devices
+and multiple devices are explicit states — the latter needs a target choice.
 
-This is the **ideal state**: bootloader fully unlocked, FRP unlocked, device in
-fastboot. On the PC, `fastboot devices` must now list your serial. If it does not,
-see [Troubleshooting](Troubleshooting) (drivers) — the phone side is already perfect.
+<a id="de"></a>
+> Dieses Wiki führt jeden User von 0 auf 100 — keine Screenshots, Logs oder
+> Gerätezustände nötig. Ziel unten wählen.
 
-Das ist der **Idealzustand**: Bootloader voll entsperrt, FRP entsperrt, Gerät in
-Fastboot. Auf dem PC muss `fastboot devices` jetzt deine Seriennummer zeigen.
-Wenn nicht, siehe [Troubleshooting](Troubleshooting) (Treiber) — die
-Handyseite ist bereits perfekt.
+## 🇩🇪 Flow wählen (bei null starten)
+
+| # | Ziel | Weg |
+|---|---|---|
+| 1 | **Analysieren + vorbereiten** (wissen was da ist, nichts ändern) | [Root-Guide](Root-Guide#de) Steps 0–2, oder Tool: `detect` → `analyze` |
+| 2 | **Rooting** (Magisk aufs laufende System) | [Root-Guide](Root-Guide#de) Steps 0–9 |
+| 3 | **Rooting + Custom ROM** (GSI installieren, dann rooten) | [ROM-Install](ROM-Install#de), dann [Root-Guide](Root-Guide#de) Steps 2–9 |
+| 4 | **Root + Custom ROM + Recovery** (TWRP dazu) | [ROM-Install](ROM-Install#de) → [TWRP-Guide](TWRP-Guide#de) → [Root-Guide](Root-Guide#de) (Shared-Slot-Warnung zuerst lesen) |
+| 5 | **Original-Firmware wiederherstellen** (Unroot, System + Daten bleiben) | [Restore-Guide](Restore-Guide#de) Flow A |
+| 6 | **Full Reset + Wipe auf original** (ganzes Handy zurück zu Stock) | [Restore-Guide](Restore-Guide#de) Flow B |
+
+Jeder destruktive Schritt im Tool braucht **getippte Doppel-Bestätigung**
+(`FLASHEN` + `JA` / `RESTORE` + `JA`); Wipes fragen zusätzlich am Handy.
+Nichts läuft still — bei Fehlern siehe [Troubleshooting](Troubleshooting#de).
+
+Vor allem anderen läuft ein **Preflight**: Fehlende Tools blockieren das Menü
+mit Fix-Anleitung (nie stilles Scheitern später). Ziel wählen, der Planner
+zeigt erst die geordneten Steps mit Live-Checks; Fortschritt wird gespeichert
+und kann **fortgesetzt** werden; Fehler stoppen kontrolliert (Diagnose →
+Restore → Abbruch). `status --json` zeigt den kompletten Maschinenzustand.
+Unauthorized/Offline/Multi-Geräte sind eigene Zustände — mehrere Geräte
+brauchen eine Ziel-Auswahl.
+
+## Know your fastboot screen / Fastboot-Bildschirm erkennen
+
+Huawei phones show a white **FASTBOOT&RESCUE MODE** screen with
+`PHONE Unlocked` / `FRP Unlock` when the bootloader is fully unlocked.
+That is the ideal starting state for every flow: on the PC,
+`fastboot devices` must list your serial. If it does not, see
+[Troubleshooting](Troubleshooting#en) (drivers).
+
+Huawei-Handys zeigen einen weißen **FASTBOOT&RESCUE MODE**-Bildschirm mit
+`PHONE Unlocked` / `FRP Unlock`, wenn der Bootloader voll entsperrt ist.
+Idealer Ausgang für alle Flows: `fastboot devices` muss die Seriennummer
+zeigen. Wenn nicht, siehe [Troubleshooting](Troubleshooting#de) (Treiber).
 
 ## Tool
 

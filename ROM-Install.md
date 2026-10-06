@@ -1,5 +1,6 @@
 # ROM-Install (GSI / custom ROM system image)
 
+<a id="en"></a>
 ## English — guided system flash
 
 Goal: install a Treble GSI (e.g. Lineage/TrebleDroid `*-arm64_*.img`) via
@@ -35,6 +36,7 @@ via HiSuite/full firmware. Share logs (redacted) in a Discussion.
 
 ---
 
+<a id="de"></a>
 ## Deutsch — geführte System-Installation
 
 Ziel: Treble-GSI (z. B. Lineage/TrebleDroid `*-arm64_*.img`) per

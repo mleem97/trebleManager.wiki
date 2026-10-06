@@ -1,8 +1,30 @@
 # Troubleshooting
 
+<a id="en"></a>
 ## English
 
-### FASTBOOT&RESCUE MODE screen (your photo)
+### STOP rules (brick protection — read first)
+
+The tool enforces these, and so should you — no exceptions:
+
+1. **Any FAIL in a safety check = DO NOT FLASH.** Fix the FAIL line first
+   (usually missing backup, unverified profile, or firmware baseline).
+2. **Never flash a file you did not verify**: size plausible, SHA-256 known,
+   header checked (`extract`/`export` show all three).
+3. **Never pass `--force`, `--disable-verity`, `--disable-verification`, or
+   any unknown fastboot flag** — the tool contains none of them, and neither
+   should your manual commands. A device that refuses (`FAILED (remote: ...)`)
+   is telling you something; forcing it is how bricks happen.
+4. **Unverified profile = analyze + export only.** Flashing needs a verified
+   profile (or your submitted device data reviewed first).
+5. **One slot, one content**: `recovery_ramdisk` holds Magisk XOR TWRP.
+   Switching = restore first, never blind overwrite chains.
+6. **Wipes only where they belong**: factory reset only via stock eRecovery
+   and only after your backup; never TWRP userdata wipe on this device.
+7. **When in doubt: diagnostic ZIP first, flash never.** Share redacted logs
+   in a Discussion before retrying.
+
+### FASTBOOT&RESCUE MODE screen
 
 ```
 FASTBOOT&RESCUE MODE
@@ -70,9 +92,31 @@ Needs root first, then as root: `adb shell su -c "stop aptouch"`
 
 ---
 
+<a id="de"></a>
 ## Deutsch
 
-### FASTBOOT&RESCUE MODE (dein Foto)
+### STOPP-Regeln (Brick-Schutz — zuerst lesen)
+
+Das Tool setzt das durch, und du solltest es auch — keine Ausnahmen:
+
+1. **Jedes FAIL im Safety-Check = DO NOT FLASH.** Erst FAIL-Zeile beheben
+   (meist Backup, unverifiziertes Profil oder Firmware-Baseline).
+2. **Nie eine Datei flashen, die du nicht verifiziert hast**: Größe plausibel,
+   SHA-256 bekannt, Header geprüft (`extract`/`export` zeigt alle drei).
+3. **Nie `--force`, `--disable-verity`, `--disable-verification` oder
+   unbekannte Fastboot-Flags** — das Tool enthält keine, und deine manuellen
+   Befehle sollten das auch nicht. Ein Gerät, das ablehnt
+   (`FAILED (remote: ...)`), sagt dir etwas; Erzwingen erzeugt Bricks.
+4. **Unverifiziertes Profil = nur Analyse + Export.** Flash braucht ein
+   verifiziertes Profil (oder vorher eingereichte, geprüfte Gerätedaten).
+5. **Ein Slot, ein Inhalt**: `recovery_ramdisk` hält Magisk ODER TWRP.
+   Wechsel = erst Restore, nie blinde Überschreib-Ketten.
+6. **Wipes nur wo sie hingehören**: Factory-Reset nur via Stock-eRecovery
+   und nur nach Backup; nie TWRP-userdata-Wipe auf diesem Gerät.
+7. **Im Zweifel: erst Diagnose-ZIP, nie flashen.** Geschwärzte Logs in
+   Discussion teilen, dann erneut versuchen.
+
+### FASTBOOT&RESCUE MODE
 
 - **PHONE Unlocked** = Bootloader voll entsperrt. Perfekt.
 - **FRP Unlock** = Werksreset-Schutz entsperrt. Perfekt.

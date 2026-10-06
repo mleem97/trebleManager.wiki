@@ -1,5 +1,6 @@
 # Root-Guide (Huawei P10, Magisk via recovery_ramdisk)
 
+<a id="en"></a>
 ## English — complete walkthrough
 
 Goal: root an already installed TrebleDroid/LineageOS GSI (or stock EMUI) by
@@ -19,7 +20,7 @@ patching the **stock** `RECOVERY_RAMDISK.img` with Magisk and flashing it to
 Menu **Step 1** (or CLI `detect`). Two states exist, never both:
 
 - Android running → `adb devices` shows `... device` (confirm the on-phone dialog).
-- FASTBOOT&RESCUE MODE (your photo: PHONE Unlocked) → `fastboot devices`
+- FASTBOOT&RESCUE MODE (white screen, PHONE Unlocked) → `fastboot devices`
   shows the serial. `adb` sees nothing here — normal.
 
 ### 2. Analyze — what is really there?
@@ -96,6 +97,7 @@ one partition only.
 
 ---
 
+<a id="de"></a>
 ## Deutsch — komplette Anleitung
 
 Ziel: bereits installiertes TrebleDroid/LineageOS-GSI (oder Stock-EMUI) rooten,
@@ -116,7 +118,7 @@ indem das **Stock**-`RECOVERY_RAMDISK.img` mit Magisk gepatcht und nach
 Menü **Step 1** (oder CLI `detect`). Zwei Zustände, nie beide:
 
 - Android läuft → `adb devices` zeigt `... device` (Dialog am Handy bestätigen).
-- FASTBOOT&RESCUE MODE (dein Foto: PHONE Unlocked) → `fastboot devices`
+- FASTBOOT&RESCUE MODE (weißer Bildschirm, PHONE Unlocked) → `fastboot devices`
   zeigt die Seriennummer. `adb` sieht hier nichts — normal.
 
 ### 2. Analyse — was ist wirklich da?
