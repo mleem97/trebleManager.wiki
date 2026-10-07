@@ -79,6 +79,25 @@ Do **not** retry blindly. The tool logs the exact device answer. Collect:
 Normal Huawei behavior, **not** proof of a locked bootloader. The tool
 continues with `/dev/block/by-name` + `ro.boot.*` instead.
 
+### `FLASH RESULT: FAILED` / `UNCLEAR` after flashing
+
+Since v2.12.2 every flash/erase ends with one verdict line: `OK (N OKAY,
+time)`, `FAILED` (with the failing lines + cause hints), or `UNCLEAR`
+(no FAILED but no Finished — verify manually before rebooting). Progress
+words like `Writing` alone are never reported as success; FAILED lines veto
+everything. Full raw output stays in the session log (`logs/`).
+
+### Online run fails (403 / `iex` errors)
+
+- `403` from `api.github.com`: unauthenticated rate limit (60/hour per IP)
+  or missing User-Agent. Since v2.13.2 bootstraps do not need the API in the
+  normal path (own version / raw `VERSION`, API only as fallback).
+- `Split-Path ... NULL` / `Unknown command: @` under `irm | iex`: fixed in
+  v2.14.1 (iex-safe root resolution, correct splatting, hard exit instead
+  of degraded continuation). Robust alternative always works: download the
+  release ZIP, extract, run `Start-TrebleToolkit.bat` (or
+  `powershell -File scripts/Treble-Toolkit.ps1 ...`).
+
 ### Bootloop after flashing
 
 Stay in fastboot → tool menu **Restore / Unroot** (or CLI `restore`): writes the
@@ -182,6 +201,25 @@ Nicht blind wiederholen. Das Tool loggt die exakte Geräte-Antwort. Sammle:
 
 Normales Huawei-Verhalten, **kein** Lock-Beweis. Das Tool arbeitet mit
 `/dev/block/by-name` + `ro.boot.*` weiter.
+
+### `FLASH RESULT: FAILED` / `UNCLEAR` nach Flash
+
+Seit v2.12.2 endet jeder Flash/Erase mit einer Urteil-Zeile: `OK (N OKAY,
+Zeit)`, `FAILED` (mit Fehlerzeilen + Ursachen-Hinweisen) oder `UNCLEAR`
+(kein FAILED, aber auch kein Finished — vor Reboot manuell verifizieren).
+Fortschritts-Wörter wie `Writing` allein gelten nie als Erfolg; FAILED
+sticht alles. Voller Raw-Output bleibt im Session-Log (`logs/`).
+
+### Online-Start scheitert (403 / `iex`-Fehler)
+
+- `403` von `api.github.com`: unauthentifiziertes Rate-Limit (60/h pro IP)
+  oder fehlender User-Agent. Seit v2.13.2 brauchen Bootstraps die API im
+  Normalweg gar nicht (eigene Version / raw `VERSION`, API nur Fallback).
+- `Split-Path ... NULL` / `Unknown command: @` unter `irm | iex`: gefixt in
+  v2.14.1 (iex-sichere Pfadauflösung, korrektes Splatting, harter Exit statt
+  degradiertem Weiterlauf). Robust geht immer: Release-ZIP laden, entpacken,
+  `Start-TrebleToolkit.bat` (oder
+  `powershell -File scripts/Treble-Toolkit.ps1 ...`).
 
 ### Bootloop nach Flash
 

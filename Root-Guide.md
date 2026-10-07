@@ -32,6 +32,22 @@ Menu **Step 2** (or CLI `analyze`). Read-only. It shows OS class
 the stable daily drivers on Kirin 960). A running LineageOS is a valid start;
 it only hides the Huawei base, which step 3 reconstructs.
 
+### 2b. Which system is on the phone? (asked once, remembered)
+
+After Analyze the tool asks in plain words: **Stock EMUI, a supported ROM
+from the list, or other**. Researched-broken ROMs are shown but cannot be
+selected. The answer is saved and decides everything:
+
+- **Stock EMUI** → patch base = stock `UPDATE.APP` recovery (steps 3–4 as below).
+- **Custom ROM** → patch base MUST come from **that ROM's package** via
+  recovery export (`data/roms/` → `data/recovery/`). Steps 3–4 are skipped
+  visibly (`[SKIP]`). **A stock-based patched image will NOT boot on a
+  custom ROM.** Change the answer anytime: Analyze → `[C]`, or CLI
+  `rom list` / `rom set <number>`.
+
+The wizard then asks your goal in plain words (**root only / install ROM /
+back to stock**) and runs only the steps that apply.
+
 ### 3. Firmware — which stock base?
 
 Menu **Step 3** (or CLI `firmware`). Enter the original EMUI firmware, e.g.
@@ -51,8 +67,9 @@ or a GSI image here — GSIs contain no Huawei recovery ramdisk.
 
 ### 5. Patch — real Magisk patch on the phone
 
-Menu **Step 5** (or CLI `patch`). The tool stages the stock image to
-`data/magisk/to-patch/` with instructions, you copy it to the phone
+Menu **Step 5** (or CLI `patch`). The tool stages the patch-base image —
+stock recovery on Stock EMUI, **your ROM's exported image on a custom ROM
+(red rule box, never stock)** — to `data/magisk/to-patch/` with instructions, you copy it to the phone
 (`adb push ... /sdcard/Download/`), open the **Magisk app → Install →
 Select and Patch a File**, then pull the result back
 (`adb pull /sdcard/Download/magisk_patched-*.img data/magisk/`).
@@ -130,6 +147,22 @@ Menü **Step 2** (oder CLI `analyze`). Nur lesend. Zeigt OS-Klasse
 sind die stabilen Daily Driver auf Kirin 960). Laufendes LineageOS ist ein
 gültiger Start; es versteckt nur die Huawei-Basis, die Step 3 rekonstruiert.
 
+### 2b. Welches System ist auf dem Handy? (einmal gefragt, gemerkt)
+
+Nach Analyse fragt das Tool in klaren Worten: **Stock-EMUI, supported ROM
+aus der Liste, oder andere**. Nachweislich kaputte ROMs stehen dabei, sind
+aber nicht wählbar. Die Antwort wird gespeichert und entscheidet alles:
+
+- **Stock-EMUI** → Patch-Basis = Stock-`UPDATE.APP`-Recovery (Steps 3–4 unten).
+- **Custom-ROM** → Patch-Basis MUSS aus **diesem ROM-Paket** kommen, via
+  Recovery-Export (`data/roms/` → `data/recovery/`). Steps 3–4 werden
+  sichtbar übersprungen (`[SKIP]`). **Ein Stock-basiertes Image bootet auf
+  einem Custom-ROM NICHT.** Antwort ändern jederzeit: Analyse → `[C]`, oder
+  CLI `rom list` / `rom set <Nummer>`.
+
+Danach fragt der Wizard das Ziel in Alltagssprache (**nur Root / ROM
+installieren / zurück zu Stock**) und läuft nur passende Steps.
+
 ### 3. Firmware — welche Stock-Basis?
 
 Menü **Step 3** (oder CLI `firmware`). Originale EMUI-Firmware eingeben, z. B.
@@ -148,12 +181,14 @@ hier verwenden — GSIs enthalten keine Huawei-Recovery-Ramdisk.
 
 ### 5. Patchen — echter Magisk-Patch am Handy
 
-Menü **Step 5** (oder CLI `patch`). Tool legt Stock-Image nach
-`data/magisk/to-patch/` + Anleitung, du kopierst es aufs Handy
+Menü **Step 5** (oder CLI `patch`). Das Tool legt die Patch-Basis bereit —
+Stock-Recovery bei Stock-EMUI, **bei Custom-ROM das exportierte Image DEINES
+ROMs (rote Regel-Box, niemals Stock)** — nach `data/magisk/to-patch/` mit
+Anleitung. Du kopierst es aufs Handy
 (`adb push ... /sdcard/Download/`), öffnest **Magisk-App → Installieren →
 Datei auswählen und patchen**, holst das Ergebnis zurück
 (`adb pull /sdcard/Download/magisk_patched-*.img data/magisk/`).
-Im Tool registrieren — Hash-gleich-Stock wird **abgelehnt** (kein Fake-Patch).
+Im Tool registrieren — Hash-gleich-Basis wird **abgelehnt** (kein Fake-Patch).
 Magisk-APK nur von offiziellen GitHub-Releases.
 
 ### 6. Backup — Pflicht

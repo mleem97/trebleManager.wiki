@@ -69,5 +69,10 @@ zeigen. Wenn nicht, siehe [Troubleshooting](Troubleshooting#de) (Treiber).
 ## Tool
 
 - Repo: [mleem97/trebleManager](https://github.com/mleem97/trebleManager)
-- Direct run (no files): see [README](../blob/main/README.md#run-directly-from-the-internet)
+- Central entry: double-click **`Start-TrebleToolkit.bat`** (admin, setup, TUI)
+- Zero files: CMD one-liner from README Instant Execute, or
+  `Run-FromGitHub.bat`; Linux: `run-from-github.sh`
+- The tool first asks **which system is on your phone** (Stock/supported
+  ROM/other) and then your goal in plain words — inapplicable steps show as
+  `[SKIP]`; on a custom ROM the patch base always comes from that ROM
 - Offline release ZIP + `.sha256` on the [Releases](https://github.com/mleem97/trebleManager/releases) page
